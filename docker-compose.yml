@@ -1,0 +1,23 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "5001:5000"
+    environment:
+      FLASK_DEBUG: "1"        # auto-reload on code changes, readable error pages
+    volumes:
+      - ./server:/app         # edit locally, container sees it instantly
+
+  client:
+    build: ./client
+    ports:
+      - "3000:3000"        # this line is what makes localhost:5173 work
+    environment:
+      API_TARGET: http://server:5000
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - server

@@ -1,0 +1,21 @@
+# OS / IDE
+.DS_Store
+.idea/
+
+# Secrets (never commit these)
+.env
+.env.*
+!.env.example
+
+# Client
+node_modules/
+.next/
+next-env.d.ts
+client/node_modules/
+
+# Server
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/

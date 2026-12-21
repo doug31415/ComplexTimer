@@ -1,0 +1,14 @@
+from flask import jsonify
+
+from . import bp
+
+
+@bp.get('/health')
+def health():
+    return jsonify(status='ok')
+
+
+# Temporary: keeps the React page working until we replace it with real auth.
+@bp.get('/hello')
+def hello():
+    return jsonify(message='Hi from the server!')
