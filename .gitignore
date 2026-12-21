@@ -19,3 +19,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
+
+# git remote add origin https://github.com/doug31415/complexTimer.git
