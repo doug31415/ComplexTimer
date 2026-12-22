@@ -1,12 +1,30 @@
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app-dev-password
+      POSTGRES_DB: app
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
   server:
     build: ./server
     ports:
       - "5001:5000"
     environment:
-      FLASK_DEBUG: "1"        # auto-reload on code changes, readable error pages
+      FLASK_DEBUG: "1"
+      DATABASE_URL: postgresql+psycopg://app:app-dev-password@db:5432/app
     volumes:
-      - ./server:/app         # edit locally, container sees it instantly
+      - ./server:/app
+    depends_on:
+      db:
+        condition: service_healthy
 
   client:
     build: ./client
@@ -21,3 +39,7 @@ services:
       - /app/.next
     depends_on:
       - server
+
+volumes:
+  db_data:
+
