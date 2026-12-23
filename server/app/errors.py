@@ -29,8 +29,7 @@ def register_error_handlers(app: Flask) -> None:
     @app.errorhandler(ValidationError)
     def handle_validation_error(err: ValidationError):
         details = [
-            {'field': '.'.join(str(p) for p in e['loc']), 'message': e['msg']}
-            for e in err.errors()
+            {'field': '.'.join(str(p) for p in e['loc']), 'message': e['msg']} for e in err.errors()
         ]
         return error_response(422, 'validation_error', 'Invalid input.', details)
 

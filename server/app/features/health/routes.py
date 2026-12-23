@@ -16,10 +16,12 @@ def health():
 def hello():
     return jsonify(message='Hi from the server!')
 
+
 # delete for production
 class EchoIn(BaseModel):
     email: EmailStr
     name: str = Field(min_length=1, max_length=100)
+
 
 @bp.post('/echo')
 def echo():

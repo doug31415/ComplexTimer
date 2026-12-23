@@ -6,25 +6,30 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.extensions import db
 
+
 class Role(enum.StrEnum):
     USER = 'user'
     ADMIN = 'admin'
+
 
 class UserStatus(enum.StrEnum):
     PENDING_VERIFICATION = 'pending_verification'
     ACTIVE = 'active'
     DISABLED = 'disabled'
 
+
 class User(db.Model):
     __tablename__ = 'users'
-    id: Mapped[int] = mapped_column( primary_key=True )
-    email: Mapped[str] = mapped_column( String(320), unique=True )
-    name: Mapped[str] = mapped_column( String(100) )
-    password_hash: Mapped[str] = mapped_column( String(255) )
-    role: Mapped[str] = mapped_column( String(20), default=Role.USER )
-    status: Mapped[str] = mapped_column( String(20), default=UserStatus.PENDING_VERIFICATION )
-    created_at: Mapped[datetime] = mapped_column( DateTime(timezone=True), server_default=func.now() )
-    updated_at: Mapped[datetime] = mapped_column( DateTime(timezone=True), server_default=func.now(), onupdate=func.now() )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(320), unique=True)
+    name: Mapped[str] = mapped_column(String(100))
+    password_hash: Mapped[str] = mapped_column(String(255))
+    role: Mapped[str] = mapped_column(String(20), default=Role.USER)
+    status: Mapped[str] = mapped_column(String(20), default=UserStatus.PENDING_VERIFICATION)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
 
     def __repr__(self) -> str:
         return f'<User {self.email}>'
