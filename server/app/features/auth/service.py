@@ -8,7 +8,7 @@ from app.common.mailer import send_email
 from app.common.security import generate_token, hash_password, hash_token
 from app.errors import ApiError
 from app.extensions import db
-from app.features.user.models import User, UserStatus
+from app.features.users.models import User, UserStatus
 
 from .models import AuthToken, TokenPurpose
 from .schemas import RegisterIn

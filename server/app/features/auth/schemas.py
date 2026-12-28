@@ -1,8 +1,8 @@
 from typing import Annotated
 
-from pydantic import BaseModel, EmailStr, Field, StringConstants, field_validator
+from pydantic import BaseModel, EmailStr, Field, StringConstraints, field_validator
 
-Name = Annotated[str, StringConstants(stripwhitespace=True, min_length=1, max_length=100)]
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 
 
 class RegisterIn(BaseModel):
