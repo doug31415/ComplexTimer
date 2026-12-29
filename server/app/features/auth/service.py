@@ -23,7 +23,7 @@ def _issue_token(user: User, purpose: TokenPurpose, ttl: timedelta) -> str:
         AuthToken(
             user_id=user.id,
             purpose=purpose,
-            token_hash=hash_token(raw),
+            token_hash=hash_token(raw_token),
             expires_at=datetime.now(UTC) + ttl,
         )
     )
@@ -63,7 +63,7 @@ def register_user(data: RegisterIn) -> None:
     user = User(
         email=data.email,
         name=data.name,
-        password=hash_password(data.password),
+        password_hash=hash_password(data.password),
     )
     db.session.add(user)
     try:
