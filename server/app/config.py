@@ -12,3 +12,8 @@ class Config:
     SMTP_PORT = int(os.environ.get('SMTP_PORT', '1025'))
     MAIL_FROM = os.environ.get('MAIL_FROM', 'no-reply@example.test')
     APP_BASE_URL = os.environ.get('APP_BASE_URL', 'http://localhost:3000')
+
+    SESSION_COOKIE_NAME = 'session'
+    SESSION_TTL_DAYS = 14
+    COOKIE_SECURE = os.environ.get('COOKIE_SECURE', '0')
+
