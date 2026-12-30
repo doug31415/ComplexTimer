@@ -16,4 +16,3 @@ class Config:
     SESSION_COOKIE_NAME = 'session'
     SESSION_TTL_DAYS = 14
     COOKIE_SECURE = os.environ.get('COOKIE_SECURE', '0')
-

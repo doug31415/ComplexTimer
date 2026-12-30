@@ -3,14 +3,12 @@ from flask import Flask, request
 from .config import Config
 from .errors import ApiError, register_error_handlers
 from .extensions import db, migrate
+from .features.auth import bp as auth_bp
+from .features.auth import models as autn_models
 from .features.health import bp as health_bp
 
 # (noqa: F401 so migrations can see the tables)
 from .features.users import models  # noqa: F401
-
-from .features.auth import bp as auth_bp
-from .features.auth import models as autn_models
-
 
 
 def create_app(config_class=Config) -> Flask:
