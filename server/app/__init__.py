@@ -1,7 +1,7 @@
-from flask import Flask
+from flask import Flask, request
 
 from .config import Config
-from .errors import register_error_handlers
+from .errors import ApiError, register_error_handlers
 from .extensions import db, migrate
 from .features.health import bp as health_bp
 
@@ -10,6 +10,7 @@ from .features.users import models  # noqa: F401
 
 from .features.auth import bp as auth_bp
 from .features.auth import models as autn_models
+
 
 
 def create_app(config_class=Config) -> Flask:
@@ -25,4 +26,10 @@ def create_app(config_class=Config) -> Flask:
 
     register_error_handlers(app)
 
-    return app
+    @app.before_request
+    def require_csrf_header():
+        if request.method in ['POST', 'PUT', 'PATCH', 'DELETE']:
+            if request.headers.get('X-Requested-With') != 'fetch':
+                raise ApiError(403, 'csrf_failed', 'Missing required header.')
+
+        return app
