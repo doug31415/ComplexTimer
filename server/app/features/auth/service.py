@@ -75,7 +75,7 @@ def register_user(data: RegisterIn) -> None:
     db.session.commit()
     _send_verification_email(user, raw)
 
-def _verify_email(raw_token: str) -> None:
+def verify_email(raw_token: str) -> None:
     now = datetime.now(UTC)
     token = db.session.scalar(
         select(AuthToken).where(

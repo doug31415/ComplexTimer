@@ -24,7 +24,7 @@ services:
       - "5001:5000"
     environment:
       SMTP_HOST: mailpit
-      APP_BASE_URL: http//localhost:3000
+      APP_BASE_URL: http://localhost:3000
       FLASK_DEBUG: "1"
       DATABASE_URL: postgresql+psycopg://app:app-dev-password@db:5432/app
     volumes:
