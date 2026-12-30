@@ -29,13 +29,12 @@ def _issue_token(user: User, purpose: TokenPurpose, ttl: timedelta) -> str:
     )
     return raw_token
 
-def _send_verificaion_email(user: User, raw_token: str) -> None:
+def _send_verification_email(user: User, raw_token: str) -> None:
     link = f'{current_app.config["APP_BASE_URL"]}/verify-email?token={raw_token}'
     send_email(
         user.email,
         'Verify your email',
-        f'Hi {user.name},\n\nConfirm your email address:\n{link}\n\n',
-        'The link expires in 24 hours. If you did not sign up, ignore this message.',
+        f'Hi {user.name},\n\nConfirm your email address:\n{link}\n\nThe link expires in 24 hours. If you did not sign up, ignore this message.',
     )
 
 def _send_already_registered_email(user: User) -> None:
@@ -53,9 +52,9 @@ def register_user(data: RegisterIn) -> None:
     )
     if existing:
         if existing.status == UserStatus.PENDING_VERIFICATION:
-            raw = _issue_token(existing, TokenPurpose.VERIFICATION, VERIFY_TTL)
+            raw = _issue_token(existing, TokenPurpose.VERIFY_EMAIL, VERIFY_TTL)
             db.session.commit()
-            _send_verificaion_email(existing, raw)
+            _send_verification_email(existing, raw)
         else:
             _send_already_registered_email(existing)
         return
@@ -74,7 +73,7 @@ def register_user(data: RegisterIn) -> None:
 
     raw = _issue_token(user, TokenPurpose.VERIFY_EMAIL, VERIFY_TTL)
     db.session.commit()
-    _send_verificaion_email(user, raw)
+    _send_verification_email(user, raw)
 
 def _verify_email(raw_token: str) -> None:
     now = datetime.now(UTC)
