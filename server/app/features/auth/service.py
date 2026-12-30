@@ -97,7 +97,7 @@ def verify_email(raw_token: str) -> None:
         user.status = UserStatus.ACTIVE
     db.session.commit()
 
-def login(data: LogIn) -> str:
+def login(data: LogIn) -> tuple[User, str]:
     """Check credentials and return a raw session token for the cookie."""
     user = db.session.scalar(
         select(User).where(User.email == data.email)
@@ -106,10 +106,10 @@ def login(data: LogIn) -> str:
     email_pw_error = ApiError(401, 'invalid_credentials', 'Email or password is incorrect.')
     if user is None:
         verify_password(data.password, _DUMMY_HASH)
-        raise (email_pw_error)
+        raise email_pw_error
 
     if not verify_password(data.password, user.password_hash):
-        raise (email_pw_error)
+        raise email_pw_error
 
     if user.status !=UserStatus.ACTIVE:
         # Only reached with the right password, so this reveals nothing to a guesser.
@@ -126,7 +126,7 @@ def login(data: LogIn) -> str:
         )
     )
     db.session.commit()
-    return raw_token
+    return user, raw_token
 
 def get_user_for_session(raw_token:str) -> User | None:
     session = db.session.scalar(
