@@ -94,3 +94,4 @@ def _verify_email(raw_token: str) -> None:
     if user and user.status == UserStatus.PENDING_VERIFICATION:
         user.status = UserStatus.ACTIVE
     db.session.commit()
+

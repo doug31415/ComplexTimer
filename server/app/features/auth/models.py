@@ -13,7 +13,7 @@ class TokenPurpose(enum.StrEnum):
 
 
 class AuthToken(db.Model):
-    __tablename__ = 'auth_token'
+    __tablename__ = 'auth_tokens'
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'), index=True)
